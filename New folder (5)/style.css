@@ -1,0 +1,927 @@
+/* =========================================================
+   PURE PEPTIDES — CHRISTMAS EDITION
+   Complete stylesheet: original dark-blue identity retained,
+   with a premium winter/Christmas atmosphere.
+========================================================= */
+
+:root {
+    --night: #030711;
+    --night-soft: #071326;
+    --panel: rgba(9, 23, 43, .88);
+    --blue: #45a8ff;
+    --ice: #a9d8ff;
+    --cream: #f4eadb;
+    --muted: #aab8ca;
+    --gold: #d7a94f;
+    --line: rgba(94, 166, 255, .22);
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "DM Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    color: var(--cream);
+    background:
+        radial-gradient(ellipse at 50% 10%, rgba(16, 61, 119, .28), transparent 42%),
+        radial-gradient(ellipse at 50% 70%, rgba(6, 31, 66, .2), transparent 55%),
+        var(--night);
+    font-family: var(--sans);
+    overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* Snow layers */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -120px 0 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+body::before {
+    opacity: .20;
+    background-image:
+        radial-gradient(2px 2px at 30px 50px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 180px 140px, #fff 98%, transparent),
+        radial-gradient(3px 3px at 330px 80px, #dceeff 98%, transparent),
+        radial-gradient(1px 1px at 470px 220px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 610px 110px, #fff 98%, transparent);
+    background-size: 260px 260px, 340px 340px, 420px 420px, 300px 300px, 390px 390px;
+    animation: snowDrift 22s linear infinite;
+}
+
+body::after {
+    opacity: .09;
+    background-image:
+        radial-gradient(3px 3px at 90px 90px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 260px 200px, #d9edff 98%, transparent),
+        radial-gradient(2px 2px at 420px 40px, #fff 98%, transparent);
+    background-size: 480px 480px, 560px 560px, 620px 620px;
+    animation: snowDrift 34s linear infinite reverse;
+}
+
+@keyframes snowDrift {
+    from { transform: translate3d(0, -30px, 0); }
+    to { transform: translate3d(-45px, 520px, 0); }
+}
+
+/* Loader — inspired by the supplied Christmas reference */
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 52%, rgba(20, 83, 165, .24), transparent 42%),
+        linear-gradient(180deg, #020610 0%, #06152c 55%, #020711 100%);
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+#loader::before {
+    content: "";
+    position: absolute;
+    top: 7%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #d6b66e;
+    font-size: clamp(22px, 4vw, 36px);
+    letter-spacing: 0;
+    text-shadow: none;
+}
+
+#loader::after {
+    content: "";
+    position: absolute;
+    bottom: 7%;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(17px, 3vw, 28px);
+    opacity: 0;
+    white-space: pre;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 650px);
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.loader-symbol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #b9dcff;
+    font-family: var(--serif);
+    font-size: clamp(48px, 10vw, 82px);
+    font-weight: 700;
+    line-height: .92;
+    letter-spacing: -3px;
+    text-shadow: 0 0 12px rgba(63, 153, 255, .9), 0 0 42px rgba(31, 121, 255, .58);
+}
+
+.loader-symbol span:first-child { margin-bottom: 7px; }
+
+.loader-line {
+    width: min(82%, 440px);
+    height: 4px;
+    margin: 42px auto 35px;
+    background: linear-gradient(90deg, transparent, #2d9bff 12%, #8bcaff 50%, #2d9bff 88%, transparent);
+    box-shadow: 0 0 18px rgba(43, 148, 255, .8);
+    animation: lineGlow 2.4s ease-in-out infinite alternate;
+}
+
+.loader-content p {
+    margin: 0;
+    color: #a9c9ed;
+    font-size: 13px;
+    letter-spacing: 8px;
+}
+
+@keyframes lineGlow {
+    from { opacity: .65; filter: brightness(.85); }
+    to { opacity: 1; filter: brightness(1.3); }
+}
+
+/* Main page reveal */
+#website {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .8s ease;
+}
+
+#website.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Navigation */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 86px;
+    padding: 18px 7%;
+    background: rgba(3, 9, 20, .88);
+    border-bottom: 1px solid rgba(92, 160, 238, .18);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .22);
+}
+
+.brand { display: flex; flex-direction: column; gap: 5px; }
+.brand-name {
+    color: #eaf4ff;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+.brand-caption, .eyebrow {
+    color: #70baff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(15px, 2.5vw, 34px);
+}
+.nav-links a {
+    color: #c0ccdc;
+    font-size: 12px;
+    transition: color .25s ease;
+}
+.nav-links a:hover { color: #8dccff; }
+
+.nav-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #9eacc0;
+    font-size: 10px;
+    white-space: nowrap;
+}
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d6b15e;
+    box-shadow: 0 0 10px rgba(214, 177, 94, .8);
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 100px 9%;
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(12, 60, 122, .38), transparent 52%),
+        linear-gradient(180deg, rgba(3, 9, 20, .28), rgba(3, 9, 20, .94));
+    border-bottom: 1px solid rgba(92, 160, 238, .16);
+}
+
+.hero::before {
+    content: "MERRY CHRISTMAS  ·  HAPPY NEW YEAR";
+    position: absolute;
+    z-index: 0;
+    top: 32px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #e4bd70;
+    font-family: var(--sans);
+    font-size: clamp(8px, 1.5vw, 11px);
+    font-weight: 700;
+    letter-spacing: clamp(2px, .6vw, 5px);
+    text-shadow: 0 0 12px rgba(255, 185, 75, .22);
+    opacity: .72;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: 7%;
+    bottom: 7%;
+    font-size: clamp(40px, 6vw, 72px);
+    filter: drop-shadow(0 0 20px rgba(255, 184, 70, .25));
+    opacity: 0;
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 690px;
+}
+
+.hero-content .eyebrow { display: inline-block; margin-bottom: 22px; }
+
+.hero h1 {
+    margin: 0 0 24px;
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: clamp(43px, 6.5vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, .35);
+}
+.hero h1 span {
+    color: #8fcaff;
+    text-shadow: 0 0 22px rgba(51, 145, 255, .28);
+}
+.hero-content > p {
+    max-width: 560px;
+    color: #aebed1;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+.primary-btn, .secondary-btn, .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.primary-btn {
+    color: #03101f;
+    background: linear-gradient(120deg, #9bd2ff, #3b9cff);
+    box-shadow: 0 8px 28px rgba(42, 139, 255, .22);
+}
+.secondary-btn {
+    color: #d5e8fb;
+    border: 1px solid rgba(112, 186, 255, .5);
+    background: rgba(9, 26, 49, .58);
+}
+.primary-btn:hover, .secondary-btn:hover, .whatsapp-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(42, 139, 255, .22);
+}
+
+.hero-decoration {
+    position: absolute;
+    z-index: 1;
+    right: 10%;
+    top: 50%;
+    width: 300px;
+    height: 300px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    opacity: .7;
+}
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(73, 159, 255, .25);
+    border-radius: 50%;
+}
+.orbit-one { width: 250px; height: 250px; }
+.orbit-two { width: 190px; height: 190px; border-color: rgba(214, 177, 94, .22); }
+.hero-monogram {
+    color: rgba(141, 199, 255, .22);
+    font-family: var(--serif);
+    font-size: 100px;
+    font-weight: 700;
+}
+
+/* Realistic Christmas frame asset */
+.christmas-frame {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 112px;
+    z-index: 12;
+    pointer-events: none;
+    background-image: url("christmas-frame.png");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% 112px;
+    opacity: .34;
+}
+
+/* Quality strip */
+.quality-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    padding: 30px 8%;
+    background: linear-gradient(90deg, rgba(5, 16, 33, .96), rgba(8, 25, 47, .96));
+    border-bottom: 1px solid var(--line);
+}
+.quality-strip > div {
+    text-align: center;
+    padding: 8px;
+    border-right: 1px solid rgba(112, 186, 255, .13);
+}
+.quality-strip > div:last-child { border-right: 0; }
+.quality-strip span {
+    color: #6cb8ff;
+    font-family: var(--serif);
+    font-size: 22px;
+}
+.quality-strip p {
+    margin: 7px 0 0;
+    color: #c3d2e3;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+/* Shared sections */
+.catalogue-section, .pens-section, .features-section, .contact-section {
+    position: relative;
+    padding: 105px 8%;
+}
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+.section-heading h2, .contact-content h2 {
+    margin: 13px 0;
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 48px);
+}
+.section-heading > p, .contact-content > p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.catalogue-section {
+    background: radial-gradient(ellipse at 50% 0%, rgba(18, 62, 112, .17), transparent 55%);
+}
+.catalogue-notice {
+    max-width: 900px;
+    margin: 0 auto 35px;
+    padding: 25px 28px;
+    border: 1px solid rgba(91, 161, 235, .22);
+    border-left: 3px solid var(--blue);
+    border-radius: 5px;
+    background: rgba(7, 21, 40, .72);
+}
+.catalogue-notice h3 {
+    margin: 0 0 10px;
+    color: #a9d8ff;
+    font-family: var(--serif);
+    font-size: 19px;
+}
+.catalogue-notice p {
+    margin: 0 0 10px;
+    color: #aab8ca;
+    font-size: 12px;
+    line-height: 1.9;
+}
+.catalogue-notice p:last-child { margin-bottom: 0; }
+
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1200px;
+    margin: auto;
+}
+.product-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+    padding: 25px;
+    border: 1px solid rgba(86, 151, 224, .2);
+    border-radius: 6px;
+    background: linear-gradient(145deg, rgba(11, 29, 53, .94), rgba(4, 12, 25, .96));
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .16);
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(83, 172, 255, .65);
+    box-shadow: 0 18px 38px rgba(0, 72, 155, .18);
+}
+.product-label {
+    color: #70baff;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+.product-card h3 {
+    margin: 17px 0 10px;
+    color: #f0e8dc;
+    font-family: var(--serif);
+    font-size: 23px;
+}
+.product-card p {
+    flex: 1;
+    color: #9eafc4;
+    font-size: 11px;
+    line-height: 1.8;
+}
+.product-card .product-label:last-child { margin-top: 18px; }
+
+/* Pre-made pens */
+.pens-section {
+    background: linear-gradient(180deg, rgba(5, 14, 28, .98), rgba(7, 21, 40, .95));
+    border-top: 1px solid rgba(91, 161, 235, .12);
+    border-bottom: 1px solid rgba(91, 161, 235, .12);
+}
+.pens-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+.pen-card {
+    padding: 30px;
+    border: 1px solid rgba(91, 161, 235, .2);
+    border-radius: 6px;
+    background: rgba(8, 24, 45, .82);
+}
+.pen-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(112, 186, 255, .35);
+    border-radius: 50%;
+    color: #8ccaff;
+    font-family: var(--serif);
+}
+.pen-card h3, .feature h3 {
+    color: #e9e2d8;
+    font-family: var(--serif);
+    font-size: 20px;
+}
+.pen-card p, .feature p {
+    color: #9eafc4;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* Features */
+.features-section {
+    background: radial-gradient(ellipse at 50% 45%, rgba(14, 52, 98, .17), transparent 60%);
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1150px;
+    margin: auto;
+}
+.feature {
+    padding: 25px 20px;
+    border-top: 1px solid rgba(91, 161, 235, .35);
+    background: rgba(7, 20, 38, .55);
+}
+.feature-icon {
+    color: #83c5ff;
+    font-size: 26px;
+}
+
+/* Contact and footer */
+.contact-section {
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(15, 65, 125, .24), transparent 58%),
+        #040b17;
+    border-top: 1px solid rgba(91, 161, 235, .16);
+}
+.contact-content { max-width: 650px; margin: auto; }
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 30px 0;
+    padding: 22px;
+    border: 1px solid rgba(91, 161, 235, .22);
+    background: rgba(8, 24, 45, .7);
+}
+.contact-details span { color: #8da4bd; font-size: 11px; }
+.contact-details h3 { margin: 0; color: #c5e3ff; font-family: var(--serif); font-size: 25px; }
+.whatsapp-btn {
+    color: #07130e;
+    background: linear-gradient(120deg, #c6e7bd, #70c58a);
+}
+.whatsapp-btn span { margin-left: 12px; }
+
+.footer {
+    padding: 42px 8% 35px;
+    text-align: center;
+    background: #02060e;
+    border-top: 1px solid rgba(91, 161, 235, .16);
+}
+.footer-brand {
+    color: #d9eaff;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.footer p {
+    color: #8297af;
+    font-size: 9px;
+    line-height: 1.8;
+    letter-spacing: 1.4px;
+}
+.footer-line {
+    width: min(180px, 40%);
+    height: 1px;
+    margin: 22px auto;
+    background: linear-gradient(90deg, transparent, #438ed8, transparent);
+}
+.footer .copyright { color: #9aabc0; }
+.footer .disclaimer {
+    max-width: 620px;
+    margin: 12px auto 0;
+    color: #64778e;
+    letter-spacing: .2px;
+}
+
+/* Scroll reveal */
+.product-card, .pen-card, .feature {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+.product-card.active, .pen-card.active, .feature.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Product information page */
+.product-page {
+    position: relative;
+    min-height: 100vh;
+    padding: 70px 8%;
+    background:
+        radial-gradient(circle at 80% 10%, rgba(0,110,255,.15), transparent 40%),
+        #030711;
+}
+.back-link {
+    display: inline-block;
+    color: #78c3ff;
+    font-size: 13px;
+    margin-bottom: 45px;
+}
+.product-information {
+    max-width: 850px;
+    margin: auto;
+    padding: 45px;
+    background: linear-gradient(145deg, #0b1b31, #050b15);
+    border: 1px solid rgba(24,119,255,.45);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+.product-tag {
+    color: #65baff;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+.product-information h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px,5vw,55px);
+    margin: 20px 0;
+    color: #fff0df;
+}
+.product-description {
+    color: #aab8ca;
+    line-height: 2;
+    font-size: 14px;
+    white-space: pre-line;
+}
+.information-heading {
+    color: #70bfff;
+    margin: 35px 0 15px;
+    font-family: var(--serif);
+}
+.research-note {
+    margin-top: 35px;
+    padding: 20px;
+    border-left: 3px solid #168cff;
+    background: rgba(0,100,220,.08);
+    color: #aab8ca;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* Bell accent on product page too */
+.product-page::after {
+    content: "";
+    position: fixed;
+    top: 24px;
+    right: 28px;
+    z-index: 5;
+    font-size: 0;
+    transform-origin: top center;
+    animation: none;
+    pointer-events: none;
+}
+/* Responsive */
+@media (max-width: 900px) {
+    .navbar { padding: 16px 5%; gap: 16px; }
+    .nav-status { display: none; }
+    .hero { padding: 90px 7%; }
+    .hero-decoration { right: 2%; opacity: .35; }
+    .catalogue-section, .pens-section, .features-section, .contact-section { padding: 80px 6%; }
+    .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        position: relative;
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        padding: 18px 5%;
+    }
+    .brand { width: 100%; align-items: center; }
+    .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; gap: 12px 19px; }
+    .nav-links a { font-size: 11px; }
+    .hero {
+        min-height: 650px;
+        padding: 105px 7% 85px;
+        text-align: center;
+    }
+    .hero-content { margin: auto; }
+    .hero h1 { font-size: clamp(43px, 12vw, 62px); }
+    .hero-content > p { margin-left: auto; margin-right: auto; }
+    .hero-buttons { justify-content: center; }
+    .hero-decoration { top: 56%; right: -15%; opacity: .22; }
+    .quality-strip { grid-template-columns: repeat(2, 1fr); padding: 24px 5%; }
+    .quality-strip > div:nth-child(2) { border-right: 0; }
+    .quality-strip > div:nth-child(-n+2) { border-bottom: 1px solid rgba(112,186,255,.13); }
+    .catalogue-grid, .pens-container { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .catalogue-section, .pens-section, .features-section, .contact-section { padding: 68px 5%; }
+    .section-heading { margin-bottom: 32px; }
+    .catalogue-notice { padding: 20px; }
+    .product-page { padding: 40px 5%; }
+    .product-information { padding: 25px; }
+    .product-page::after { display: none; }
+    .christmas-frame {
+        height: 76px;
+        background-size: 100% 76px;
+        opacity: .24;
+    }
+    .hero::before {
+        top: 24px;
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+    .loader-symbol { font-size: clamp(46px, 12vw, 68px); }
+    .loader-content p { font-size: 10px; letter-spacing: 5px; }
+    #loader::after { letter-spacing: -2px; }
+}
+
+@media (max-width: 380px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 10px 14px; }
+    .primary-btn, .secondary-btn { padding: 0 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+    .product-card, .pen-card, .feature { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   FINAL MOBILE-FRIENDLY CHRISTMAS FINISH
+   Subtle tree, Santa hat, refined greeting and smaller decor.
+   Keep the original loader clean and unchanged.
+========================================================= */
+
+/* Keep the festive tree behind the page content, never over text. */
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body > #website {
+    position: relative;
+    z-index: 1;
+}
+
+/* A soft, low-opacity tree in the hero background.
+   Save the transparent tree image as christmas-tree.png beside style.css. */
+.hero {
+    isolation: isolate;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    right: 2%;
+    bottom: -4%;
+    width: clamp(145px, 25vw, 310px);
+    height: clamp(210px, 36vw, 410px);
+    background: url("christmas-tree.png") center bottom / contain no-repeat;
+    opacity: .16;
+    pointer-events: none;
+    filter: drop-shadow(0 0 18px rgba(70, 145, 220, .12));
+}
+
+/* Keep hero text and buttons above the tree. */
+.hero-content {
+    z-index: 2;
+}
+
+/* Small Santa hat sitting on the P in PURE PEPTIDES.
+   The hat is CSS-drawn, so no emoji or extra image is needed. */
+.brand-name {
+    position: relative;
+    display: inline-block;
+}
+
+.brand-name::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 10px;
+    left: -5px;
+    top: -7px;
+    border-radius: 10px 10px 2px 2px;
+    background: linear-gradient(145deg, #e83c42, #a90e20);
+    transform: rotate(-28deg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .35);
+    pointer-events: none;
+}
+
+.brand-name::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 5px;
+    left: -9px;
+    top: -2px;
+    border-radius: 5px;
+    background: #f4f0e9;
+    box-shadow: 9px -8px 0 -1px #fff;
+    transform: rotate(-28deg);
+    pointer-events: none;
+}
+
+/* Stylish holiday greeting with a calm gold finish. */
+.hero::before {
+    content: "MERRY CHRISTMAS  |  HAPPY NEW YEAR";
+    color: #d8b875;
+    opacity: .78;
+    letter-spacing: clamp(1.5px, .45vw, 4px);
+    text-shadow: 0 0 10px rgba(216, 184, 117, .16);
+}
+
+/* Keep the decorative frame compact and quiet. */
+.christmas-frame {
+    height: 78px;
+    background-size: 100% 78px;
+    opacity: .22;
+}
+
+/* Existing snow stays soft and does not interfere with clicks. */
+body::before { opacity: .16; }
+body::after { opacity: .07; }
+
+/* Ensure the clean loader has no seasonal overlays. */
+#loader::before,
+#loader::after {
+    content: none;
+    display: none;
+}
+
+/* Phone layout: reduce visual weight and keep decorations in the edges. */
+@media (max-width: 650px) {
+    .christmas-frame {
+        height: 54px;
+        background-size: 100% 54px;
+        opacity: .16;
+    }
+
+    .hero::after {
+        right: -18px;
+        bottom: 0;
+        width: 145px;
+        height: 215px;
+        opacity: .11;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 3;
+    }
+
+    .hero::before {
+        top: 20px;
+        padding: 0 12px;
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+
+    .brand-name::before {
+        width: 12px;
+        height: 8px;
+        left: -4px;
+        top: -6px;
+    }
+
+    .brand-name::after {
+        width: 7px;
+        height: 4px;
+        left: -7px;
+        top: -2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none !important;
+    }
+}

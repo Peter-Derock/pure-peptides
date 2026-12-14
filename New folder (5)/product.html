@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030711">
+
+    <title>Product Information | Pure Peptides</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        .product-page {
+            min-height: 100vh;
+            padding: 70px 8%;
+            background:
+                radial-gradient(circle at 80% 10%, rgba(0,110,255,.15), transparent 40%),
+                #030711;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #58aaff;
+            font-size: 13px;
+            margin-bottom: 45px;
+        }
+
+        .product-information {
+            max-width: 850px;
+            margin: auto;
+            padding: 45px;
+            background: linear-gradient(145deg,#0b1b31,#050b15);
+            border: 1px solid rgba(24,119,255,.45);
+            border-radius: 12px;
+        }
+
+        .product-tag {
+            color: #39a0ff;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .product-information h1 {
+            font-family: 'Playfair Display',serif;
+            font-size: clamp(32px,5vw,55px);
+            margin: 20px 0;
+            color: white;
+        }
+
+        .product-description {
+            color: #aab8ca;
+            line-height: 2;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        .information-heading {
+            color: #58aaff;
+            margin: 35px 0 15px;
+            font-family: 'Playfair Display',serif;
+        }
+
+        .research-note {
+            margin-top: 35px;
+            padding: 20px;
+            border-left: 3px solid #168cff;
+            background: rgba(0,100,220,.08);
+            color: #aab8ca;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        @media(max-width:600px) {
+            .product-page {
+                padding: 40px 5%;
+            }
+
+            .product-information {
+                padding: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- REALISTIC CHRISTMAS FRAME OVERLAY -->
+    <div class="christmas-frame" aria-hidden="true"></div>
+
+    <main class="product-page">
+
+        <a href="index.html" class="back-link">
+            ← Back to Catalogue
+        </a>
+
+        <section class="product-information">
+
+            <span class="product-tag">
+                PURE PEPTIDES | PRODUCT INFORMATION
+            </span>
+
+            <h1 id="productName">
+                Product Name
+            </h1>
+
+            <h3 class="information-heading">
+                About This Product
+            </h3>
+
+            <div class="product-description" id="productDescription">
+                Your product description will appear here.
+            </div>
+
+            <h3 class="information-heading">
+                Additional Information
+            </h3>
+
+            <div class="product-description" id="additionalInformation">
+                Additional product information will appear here.
+            </div>
+
+            <div class="research-note">
+                Research information only. Not intended for human
+                or veterinary consumption. Information should be
+                independently verified against reliable scientific
+                and regulatory sources.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
