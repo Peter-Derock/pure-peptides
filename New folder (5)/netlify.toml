@@ -1,1 +1,4 @@
 
+[build]
+  base = "New folder (5)"
+  publish = "."
